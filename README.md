@@ -1,5 +1,13 @@
 ## Physics Informed Generation (PIGEN) of Crystal Structures 
-PIGEN (Physics Informed Generation) is a framework for generating novel crystal structures by integrating physics-informed sampling, chemically guided control, and structural evaluation into a denoising diffusion model. Building on DiffCSP, PIGEN enables targeted generation beyond known chemical spaces and supports out-of-distribution extrapolation. This enables the generation of chemically and structurally diverse, physically plausible crystal candidates, yielding a higher fraction of stable structures per batch and achieving greater chemical and structural diversity than frameworks such as DiffCSP or MatterGen (as demonstrated in our benchmarks).
+PIGEN (Physics-Informed Generation) is a framework for generating novel crystal structures by integrating physics-informed sampling, chemically guided control, and structural evaluation into a denoising diffusion model.
+
+Building on DiffCSP, PIGEN introduces two conditioning metrics — compactness and local-environment diversity (MLED) — which guide the generative process toward physically plausible yet structurally diverse configurations. Conditioning on these descriptors consistently increases the fraction of novel crystal frameworks across diffusion architectures, including DiffCSP and MatterGen, demonstrating a clear generalisation edge for PIGEN.
+
+The model enables generation beyond known chemical spaces and supports out-of-distribution extrapolation, yielding a higher proportion of stable, unique structures per batch compared to previous approaches.
+
+This repository accompanies the preprint:
+
+A. Vasylenko *et al.*, "Physics-informed diffusion models for extrapolating crystal structures beyond known motifs", arXiv:2510.23181 (2025).
 
 ### Setup environment
 ```bash
@@ -109,7 +117,11 @@ docker run --rm --gpus all pigen
 └── verify_environment_installs.py
 ```
 
+### Citing
+If you use this code or metrics, please consider citing:
+A. Vasylenko *et al.*, "Physics-informed diffusion models for extrapolating crystal structures beyond known motifs", arXiv:2510.23181
+
 ### License and Credit
-The original repository DiffCSP licensed under the MIT License.
-We retain this license and clearly mark any modified components.
 We gratefully acknowledge the authors of DiffCSP for their contribution to the research and open-source community.
+This project is licensed under the MIT License, consistent with DiffCSP.  
+All modifications are © 2025 Andrij Vasylenko.
