@@ -1,0 +1,22 @@
+name: pigen_small
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch
+  - pytorch-lightning
+  - numpy
+  - pandas
+  - scikit-learn
+  - pymatgen
+  - omegaconf
+  - einops
+  - p-tqdm
+  - ninja
+  - python-dotenv
+  - chemparse
+  - pyxtal
+  - pip
+  - pip:
+      - hydra-core
+

@@ -15,7 +15,27 @@ conda env create -f environment.yml
 conda activate pigen
 ```
 
-All dependencies are managed via conda; setup.py is only for local package registration:
+All dependencies are managed via conda; setup.py is only for local package registration.
+
+### System Requirements
+
+PIGEN has been tested on:
+
+- **Linux (x86_64)** — recommended for full reproducibility and GPU training  
+- **macOS (ARM, Apple Silicon)** — supported for CPU inference and development  
+- **CUDA ≥ 12.1** - for GPU acceleration
+
+ **Note for macOS (ARM):**  
+ Some PyTorch Geometric packages (`torch-scatter`, `torch-sparse`, etc.) are not available through conda.  
+ After activating the environment, install them manually:
+
+ ```bash
+ conda env create -f environment.osx-arm64.yml
+ conda activate pigen
+ python -c "import torch; print('torch version:', torch.__version__)"
+ pip install torch_geometric
+ pip install pyg-lib torch-scatter torch-sparse torch-cluster -f https://data.pyg.org/whl/torch-<your_torch_version>+cpu.html
+ ```
 
 ### Install package (editable mode)
 ```bash
@@ -38,6 +58,7 @@ This will use the default data and conditioning properties and is equivalent to
 ```bash
 python pigen/train.py --data_name Alex_MP_20_M_LED --prop ['entropy_sum', 'target_energy']
 ```
+,where 'entropy_sum' is a technical term for MLED, 'target_energy' stands for Compactness here
 
 ### Model Inference
 You can use your trained model or download the model's checkpoint from:
@@ -54,6 +75,7 @@ Run
 cd pigen
 python generate.py
 ```
+which will generate example structures in examples/ folder. It should take less than 10 minutes.
 
 ### Code Base and Key Contributions
 

@@ -1,4 +1,4 @@
-name: pigen
+name: pigen_small
 channels:
   - conda-forge
 dependencies:

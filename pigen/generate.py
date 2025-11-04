@@ -77,7 +77,7 @@ def diffusion(
         if targets is None or targets == '':
             outputs, traj = model.sample(batch, step_lr=step_lr)
         else:
-            logger.info(f'Using conditional sampling, guidance: {guidance}, targets: {targets}')
+            logger.info(f'Using conditional sampling, guidance: {guidance}, targets: (MLED, Compactness), values: {targets}')
 
             if torch.cuda.device_count() > 1:
                 outputs, traj = model.module.conditional_sample(batch, step_lr=step_lr, guidance=guidance, targets=targets)
@@ -152,7 +152,7 @@ def main(
     Returns:
         None: Saves results to CSV and logs progress.
     """
-    logger = set_logger(model_path, __name__, 'INFO')
+    logger = set_logger(save_path, 'generate_log', 'INFO')
     model_path = Path(model_path)
 
     logger.info(f'Loading model checkpoint from: {model_path}')
@@ -233,25 +233,26 @@ def main(
         formula = structure.composition.formula.replace(' ', '')
         if structure is not None:
             writer = CifWriter(structure)
+            structure.to(f'{save_path}/{formula}.cif')
             structure_str_list.append(writer.__str__())
         else:
             logger.info(f"{i + 1} Error: invalid structure.")
 
     df = pd.DataFrame({'structure': structure_str_list})
-    output_file = save_path / f'denovo_{targets}_{guidance}.csv'
+    output_file = save_path / f'generated_structures.csv'
     df.to_csv(output_file, index=False)
     logger.info(f'Saved structures CSV to {output_file}')
 
 def parse_args():
     parser = argparse.ArgumentParser(description='Generating De Novo structures using a trained model')
     parser.add_argument('--model_path', type=str, default=config.PATHS.CHECKPOINT_DIR,  help='Ckpt of trained model')
-    parser.add_argument('--save_path', type=str, default=None, help='Path to store generated structures.')
+    parser.add_argument('--save_path', type=str, default=config.PATHS.EXAMPLES_DIR, help='Path to store generated structures.')
     parser.add_argument('--dataset', type=str, default='full_data', help='Refernce dataset to define p(N) where N is the number of atoms in the material to be generated.')
     parser.add_argument('--step_lr', type=float, default=5e-6, help='Step LR for SMLD')
     parser.add_argument('--guidance', type=float, default=2.0, help='Guidance strength')
-    parser.add_argument('--num_batches_to_samples', type=str, default=10, help='Num. of batches to sample.')
+    parser.add_argument('--num_batches_to_samples', type=str, default=1, help='Num. of batches to sample.')
     parser.add_argument('--targets', type=float, nargs='+', default=[9.0, 0.7], help='Targets for conditional generation. Need to follow the original order for training E.g., Entropy_cmpt [9.0, 0.7].')    
-    parser.add_argument('--batch_size', type=int, default=100, help='Batch size')
+    parser.add_argument('--batch_size', type=int, default=5, help='Batch size')
     return  parser.parse_args()
 
 if __name__ == '__main__':

@@ -10,6 +10,7 @@ class Paths:
     DATA_DIR: Path = field(default_factory=lambda: PROJECT_ROOT / 'data')
     LOG_DIR: Path = field(default_factory=lambda: PROJECT_ROOT / 'log')
     CHECKPOINT_DIR: Path = field(default_factory=lambda: PROJECT_ROOT / 'checkpoints')
+    EXAMPLES_DIR: Path = field(default_factory=lambda: PROJECT_ROOT / 'examples')
 
 @dataclass
 class DataParams:
